@@ -1,3 +1,10 @@
+## 2.3.1 / 2026-11-28
+- Release checks: wait for an authenticated TCP query before starting WordPress tests, avoiding the MySQL initialization race on fresh CI databases.
+- Articles: add accessible breadcrumbs with a localized home link, category hierarchy and unlinked article title.
+- Articles: move the publication date and linked tags into a separate panel below the content, with responsive wrapping.
+- Support: keep the author-page gradient continuous below the illustration by removing inherited container backgrounds.
+- Translations: add breadcrumb and article-details labels in Ukrainian, Polish, Russian and English.
+
 ## 2.3.0 / 2026-11-27
 - API: add HTTPS Application Password image uploads at POST /wp-json/webbooks-ai/v1/images, with upload_files permission and no-store responses.
 - Images: validate original PNG/JPEG/WebP bytes, dimensions, pixel count and decoder integrity before streaming to content-addressed R2 objects.

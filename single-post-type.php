@@ -23,10 +23,8 @@ get_sidebar();
 			?>
 			<header class="section bg-brown-lighten">
 				<div class="container-fluid">
+					<?php get_template_part( 'template-parts/article/breadcrumbs' ); ?>
 					<h1 class="post-title entry-title"><?php the_title(); ?></h1>
-					<p class="article-published">
-						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-					</p>
 				</div>
 			</header>
 			<div class="main-section article-main">
@@ -47,6 +45,7 @@ get_sidebar();
 									<?php endif; ?>
 								</div>
 							</article>
+							<?php get_template_part( 'template-parts/article/meta' ); ?>
 							<section class="card wb-panel article-comments" aria-labelledby="article-comments-heading">
 								<div class="card-header">
 									<h2 id="article-comments-heading" class="h4 mb-0"><?php esc_html_e( 'Comments', 'webbooks' ); ?></h2>

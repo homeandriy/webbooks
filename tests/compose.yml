@@ -7,7 +7,7 @@ services:
       MYSQL_PASSWORD: isolated-test-password
       MYSQL_ROOT_PASSWORD: isolated-root-password
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=TCP --host=127.0.0.1 --user=\"$${MYSQL_USER}\" --database=\"$${MYSQL_DATABASE}\" --execute='SELECT 1' --silent"]
       interval: 2s
       timeout: 2s
       retries: 60

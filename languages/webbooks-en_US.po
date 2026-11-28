@@ -1336,3 +1336,23 @@ msgstr "Original article"
 #: template-parts/comments/closed.php:9
 msgid "Comments are closed."
 msgstr "Comments are closed."
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Breadcrumbs"
+msgstr "Breadcrumbs"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Home"
+msgstr "Home"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Article details"
+msgstr "Article details"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Published"
+msgstr "Published"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Tags"
+msgstr "Tags"

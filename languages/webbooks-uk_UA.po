@@ -1345,3 +1345,23 @@ msgstr "Оригінал статті"
 #: template-parts/comments/closed.php:9
 msgid "Comments are closed."
 msgstr "Коментарі до цієї публікації вимкнено."
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Breadcrumbs"
+msgstr "Навігаційний шлях"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Home"
+msgstr "Головна"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Article details"
+msgstr "Відомості про статтю"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Published"
+msgstr "Опубліковано"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Tags"
+msgstr "Теги"

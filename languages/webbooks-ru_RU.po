@@ -1353,3 +1353,23 @@ msgstr "Оригинал статьи"
 #: template-parts/comments/closed.php:9
 msgid "Comments are closed."
 msgstr "Комментарии к этой публикации отключены."
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Breadcrumbs"
+msgstr "Навигационная цепочка"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Home"
+msgstr "Главная"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Article details"
+msgstr "Сведения о статье"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Published"
+msgstr "Опубликовано"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Tags"
+msgstr "Теги"

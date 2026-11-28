@@ -25,3 +25,44 @@ function webbooks_article_source_url( int $post_id ): string {
 
 	return strcasecmp( $source_host, $site_host ) === 0 ? '' : esc_url_raw( $source, array( 'http', 'https' ) );
 }
+
+/**
+ * Return a single category branch, preferring the deepest assigned category.
+ *
+ * @return list<array{name: string, url: string}>
+ */
+function webbooks_article_breadcrumbs( int $post_id ): array {
+	$items = array(
+		array(
+			'name' => __( 'Home', 'webbooks' ),
+			'url'  => \Webbooks\Localization\Polylang::homeUrl(),
+		),
+	);
+	$categories = get_the_category( $post_id );
+	usort(
+		$categories,
+		static function ( WP_Term $first, WP_Term $second ): int {
+			$depth = count( get_ancestors( $second->term_id, 'category' ) )
+				<=> count( get_ancestors( $first->term_id, 'category' ) );
+			return 0 !== $depth ? $depth : $first->term_id <=> $second->term_id;
+		}
+	);
+	if ( empty( $categories ) ) {
+		return $items;
+	}
+
+	$category = $categories[0];
+	$branch   = array_reverse( get_ancestors( $category->term_id, 'category' ) );
+	$branch[] = $category->term_id;
+	foreach ( $branch as $term_id ) {
+		$term = get_term( $term_id, 'category' );
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+		$url = get_term_link( $term );
+		if ( ! is_wp_error( $url ) ) {
+			$items[] = array( 'name' => $term->name, 'url' => $url );
+		}
+	}
+	return $items;
+}

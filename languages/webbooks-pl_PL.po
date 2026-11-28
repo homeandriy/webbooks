@@ -1352,3 +1352,23 @@ msgstr "Artykuł źródłowy"
 #: template-parts/comments/closed.php:9
 msgid "Comments are closed."
 msgstr "Komentarze do tego wpisu są wyłączone."
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Breadcrumbs"
+msgstr "Ścieżka nawigacji"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Home"
+msgstr "Strona główna"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Article details"
+msgstr "Informacje o artykule"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Published"
+msgstr "Opublikowano"
+
+#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
+msgid "Tags"
+msgstr "Tagi"
