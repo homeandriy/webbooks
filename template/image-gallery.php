@@ -1,43 +1,19 @@
 <?php
-/** Book gallery, independent of the WordPress gallery shortcode. */
+/**
+ * Book gallery presentation.
+ * @file inc/helpers.php::webbooks_render_book_gallery(); src/Book/GalleryImages.php::forPost()
+ * @var array{book: WP_Post} $args
+ * @var WP_Post|null $book
+ * @var list<array{id:int,url:string,alt:string}> $images
+ * @var string $gallery_id
+ * @var int $index
+ * @var array{id:int,url:string,alt:string} $image
+ */
 $book = $args['book'] ?? null;
 if ( ! $book instanceof WP_Post ) {
 	return;
 }
-$images = array();
-$gallery = function_exists( 'get_field' ) ? get_field( 'gallery', $book->ID ) : get_post_meta( $book->ID, 'gallery', true );
-if ( ! is_array( $gallery ) ) { $gallery = get_post_meta( $book->ID, 'gallery', true ); }
-if ( is_array( $gallery ) ) {
-	foreach ( $gallery as $image ) {
-		$id = is_array( $image ) ? absint( is_scalar( $image['ID'] ?? $image['id'] ?? 0 ) ? ( $image['ID'] ?? $image['id'] ?? 0 ) : 0 ) : ( is_numeric( $image ) ? absint( $image ) : 0 );
-		if ( $id && wp_attachment_is_image( $id ) ) {
-			$images[] = array( 'id' => $id, 'url' => wp_get_attachment_image_url( $id, 'full' ), 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ) );
-		} elseif ( is_array( $image ) && isset( $image['url'] ) && is_string( $image['url'] ) ) {
-			$images[] = array( 'id' => 0, 'url' => $image['url'], 'alt' => is_scalar( $image['alt'] ?? null ) ? (string) $image['alt'] : '' );
-		}
-	}
-}
-if ( ! $images && class_exists( 'S3_Service' ) && defined( 'S3_Service::IMAGES_META_KEY' ) ) {
-	$raw = get_post_meta( $book->ID, S3_Service::IMAGES_META_KEY, true );
-	$s3 = is_string( $raw ) ? json_decode( $raw, true ) : null;
-	if ( is_array( $s3 ) ) {
-		foreach ( $s3 as $url ) {
-			if ( is_string( $url ) && esc_url( $url ) !== '' ) {
-				$images[] = array( 'id' => 0, 'url' => $url, 'alt' => $book->post_title );
-			}
-		}
-	}
-}
-	$images = array_values( array_filter( $images, static function ( array $image ): bool {
-		$url = is_string( $image['url'] ) ? $image['url'] : '';
-		return in_array( wp_parse_url( $url, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) && (bool) wp_parse_url( $url, PHP_URL_HOST );
-	} ) );
-if ( ! $images ) {
-	$id = get_post_thumbnail_id( $book );
-	if ( $id && ( $cover_url = wp_get_attachment_image_url( $id, 'full' ) ) ) {
-		$images[] = array( 'id' => $id, 'url' => $cover_url, 'alt' => $book->post_title );
-	}
-}
+$images = \Webbooks\Book\GalleryImages::forPost($book);
 if ( ! $images ) {
 	printf( '<img class="book-cover-default" src="%s" alt="%s" width="600" height="800" decoding="async" style="display:block;width:auto;max-width:100%%;max-height:480px;height:auto;margin:auto">', esc_url( webbooks_book_placeholder_url() ), esc_attr( $book->post_title ) );
 	return;
