@@ -1,13 +1,16 @@
-# S3 book integration — paused checkpoint, 2026-12-06
+# S3 library integration — verified locally, 2026-12-07
 
-Unfinished work, saved at the user's explicit request to stop. No push or production deployment.
+Completed on `codex/manual-book-workflow`; no production deployment or push.
 
-Full continuation notes: `/home/homeandriy/s3-books-convert/docs/MANUAL_LIBRARY_CHECKPOINT.md`.
+- Approved S3 previews take priority over the existing gallery; the old gallery remains a fallback.
+- S3-only posts are recognized as downloadable books.
+- Post buttons lead to the existing countdown page without exposing pre-generated signed links.
+- The download AJAX response obtains authorized, session-specific hour-long links from the plugin; legacy providers remain fallbacks.
+- Private/unavailable posts do not expose their S3 download links.
 
-This theme checkpoint adds S3-first gallery selection, S3-only book detection, and download-page integration through the plugin's authorized filter. The existing countdown is retained. Old galleries/providers remain fallbacks.
+The real WordPress 7.1.5 / PHP 8.5.13 theme suite and the combined Polylang/plugin/native-AJAX checks passed.
 
-The plugin's shared manifest supplies the same approved assets to all three language posts. The theme does not store signed links in post metadata or page buttons.
+Full result and rollout prerequisites: `/home/homeandriy/s3-books-convert/docs/MANUAL_LIBRARY_CHECKPOINT.md`.
+Operator guide: `/home/homeandriy/s3-books-convert/docs/MANUAL_LIBRARY.md`.
 
-The existing theme Docker integration suite passed on WordPress 7.1.5 / PHP 8.5.13. Combined Polylang/plugin assertions still need a successful run after fixing the fixture's expected REST status from 201 to any 2xx.
-
-Leave the separate `composer.json` PHP constraint change uncommitted; it was not made as part of these integration edits. No theme version bump was performed because this is a WIP checkpoint.
+The separate `composer.json` PHP constraint edit was preserved outside these changes. No theme version bump was performed for the unreleased feature.
