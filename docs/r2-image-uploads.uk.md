@@ -26,7 +26,7 @@ WordPress Application Password створіть у профілі виділен
 
 ## Сервер і залежності
 
-- PHP 8.2 або новіший, GD із підтримкою PNG/JPEG/WebP, Fileinfo, DOM і SimpleXML.
+- PHP 8.5 або новіший, GD із підтримкою PNG/JPEG/WebP, Fileinfo, DOM і SimpleXML.
 - Composer встановлює зафіксований `async-aws/s3` та його залежності. GitHub Release ZIP містить production vendor без dev-пакетів. Для checkout із Git перед використанням API виконайте `composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader` у відповідному PHP-контейнері.
 - Клієнт працює з HTTPS endpoint R2, перевіркою TLS, без перенаправлень і автоматичного повторення невизначеного PUT. Обмеження з’єднання — 5 с простою, 25 с на операцію.
 - Рекомендовано `memory_limit=512M`; перед декодуванням маршрут перевіряє доступний запас пам’яті.

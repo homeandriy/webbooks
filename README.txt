@@ -2,7 +2,7 @@
 Contributors: homeandriy
 Tags: classic-theme, books, custom-fields, translation-ready
 Requires at least: 6.5
-Requires PHP: 8.2
+Requires PHP: 8.5
 Tested up to: 7.1.3
 Stable tag: 2.3.2
 License: GPLv2 or later
@@ -31,11 +31,14 @@ The ZIP root is always webbooks/, matching the only supported production directo
 See REGRESSION_CHECKLIST.md for test coverage, plugin limitations, deployment and rollback.
 
 == Compatibility ==
-Minimum supported PHP remains 8.2. The included runner targets PHP 8.5 and current WordPress. Tested third-party versions are recorded in REGRESSION_CHECKLIST.md.
+Minimum supported PHP is 8.5. The included runner targets PHP 8.5 and current WordPress. Tested third-party versions are recorded in REGRESSION_CHECKLIST.md.
 ACF Pro 6.8.0.1 and the full production plugin configuration require staging verification; free ACF tests do not certify Pro-only gallery fields. S3_Service is an optional unfinished adapter, not a required integration.
 Counters migrate _views_count lazily into dedicated tables. New counts are read through Webbooks\Statistics\Views::count(); custom integrations reading the old meta key must migrate. One IP/post/hour counts as one visit; no raw visitor IP is stored by this counter.
 
 == Changelog ==
+
+= Unreleased =
+* Require PHP 8.5, refresh Composer dependencies and package release ZIPs using the PHP 8.5 container.
 
 = 2.3.2 =
 Approved S3 book galleries and session-specific downloads integrated with the manual multilingual book library.
