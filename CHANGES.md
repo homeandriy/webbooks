@@ -1,3 +1,8 @@
+## 2.3.2 / 2026-12-07
+- Books: use approved S3 previews and downloads across all three Polylang translations, with existing gallery/provider fallbacks.
+- Downloads: retain the countdown, check access to the requested post and issue session-specific links valid for one hour.
+- Verification: exercise the integration with the manual library in isolated WordPress, PHP 8.5 and Docker.
+
 ## 2.3.1 / 2026-11-28
 - Release checks: wait for an authenticated TCP query before starting WordPress tests, avoiding the MySQL initialization race on fresh CI databases.
 - Articles: add accessible breadcrumbs with a localized home link, category hierarchy and unlinked article title.
