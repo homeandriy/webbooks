@@ -4,7 +4,7 @@ Tags: classic-theme, books, custom-fields, translation-ready
 Requires at least: 6.5
 Requires PHP: 8.5
 Tested up to: 7.1.3
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ Counters migrate _views_count lazily into dedicated tables. New counts are read 
 
 == Changelog ==
 
-= Unreleased =
+= 2.3.3 =
 * Require PHP 8.5, refresh Composer dependencies and package release ZIPs using the PHP 8.5 container.
 
 = 2.3.2 =

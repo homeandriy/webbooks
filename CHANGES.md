@@ -1,4 +1,4 @@
-## Unreleased / 2026-12-07
+## 2.3.3 / 2026-12-07
 - Runtime: require PHP 8.5 in Composer and theme metadata; resolve dependencies against PHP 8.5.0.
 - Dependencies: update the locked packages for PHP 8.5, including Symfony HttpClient 8.2, and remove the PHP 8.3 polyfill.
 - Release tooling: use the PHP 8.5 Docker image for Composer installation, platform verification and ZIP packaging.
