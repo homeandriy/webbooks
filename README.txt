@@ -37,6 +37,10 @@ Counters migrate _views_count lazily into dedicated tables. New counts are read 
 
 == Changelog ==
 
+= 2.3.5 =
+* Restyle recommended books as light cards with teal headings, readable excerpts and responsive cover spacing.
+* Translate the recommendation heading and new-tab hint.
+
 = 2.3.4 =
 * Make the download action visible above advertisements, add a cloud-book illustration and improve status/button contrast.
 * Correct countdown, hidden error/retry states and session-expiry feedback; translate the download flow into UK/RU/PL/EN.

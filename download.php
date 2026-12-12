@@ -46,30 +46,29 @@ $category_id      = absint( filter_input( INPUT_GET, 'cat', FILTER_SANITIZE_NUMB
 					</div>
 				</div>
 				<div class="col-md-12 col-lg-12 col-xl-12">
-					<div class="list-group">
-						<a href="<?php echo esc_url( $post_permalink ); ?>" class="list-group-item active" target="_blank" rel="noopener noreferrer">
-							<div class="row">
-								<div class="col-12 col-md-2 col-lg-2 col-xl-2">
-									<?php
-									?>
+					<div class="download-book-list">
+						<a href="<?php echo esc_url( $post_permalink ); ?>" class="download-book-card" target="_blank" rel="noopener noreferrer">
+							<div class="download-book-card__layout">
+								<div class="download-book-card__cover">
 									<img
 										width="128"
 										height="180"
-										class="img-fluid"
+										class="download-book-card__image"
 										src="<?php echo esc_url( $thumbnail_url ); ?>"
 										alt="<?php echo esc_attr( $post_title ); ?>"
 										loading="lazy"
 									>
 								</div>
-								<div class="col-12 col-md-10 col-lg-10 col-xl-10">
-									<h4 class="book-heading"><?php echo esc_html( $post_title ); ?></h4>
+								<div class="download-book-card__body">
+									<h3 class="download-book-card__title"><?php echo esc_html( $post_title ); ?></h3>
 								</div>
 							</div>
 						</a>
 					</div>
 				</div>
-				<div class="col-md-12 col-lg-12 col-lg-12section-title ">
-					<h3 class="post-title entry-title">Также вам должно понравится: (откроется в новой вкладке)</h3>
+				<div class="col-12 download-recommendations">
+					<h2 class="download-recommendations__heading"><?php esc_html_e( 'download.recommended', 'webbooks' ); ?></h2>
+					<p class="download-recommendations__hint"><?php esc_html_e( 'download.opens_new_tab', 'webbooks' ); ?></p>
 					<?php
 					// Поулчить текущую категорию, для виборки
 					$query_arguments             = array(
@@ -85,15 +84,15 @@ $category_id      = absint( filter_input( INPUT_GET, 'cat', FILTER_SANITIZE_NUMB
 						<?php while ( $related_books_for_downloads->have_posts() ) : ?>
 							<?php $related_books_for_downloads->the_post(); ?>
 							<?php $url = ( get_the_post_thumbnail_url( $post, 'medium' ) ?: webbooks_book_placeholder_url() ); ?>
-							<div class="list-group">
-								<a href="<?php echo esc_url( get_permalink() ); ?>" class="list-group-item active" target="_blank" rel="noopener noreferrer">
-									<div class="row">
-										<div class="col-12 col-md-2 col-lg-2 col-xl-2">
-											<img width="128" height="180" class="img-fluid" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy">
+							<div class="download-book-list">
+								<a href="<?php echo esc_url( get_permalink() ); ?>" class="download-book-card" target="_blank" rel="noopener noreferrer">
+									<div class="download-book-card__layout">
+										<div class="download-book-card__cover">
+											<img width="128" height="180" class="download-book-card__image" src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy">
 										</div>
-										<div class="col-12 col-md-10 col-lg-10 col-xl-10">
-											<h4 class="book-heading"><?php echo esc_html( get_the_title() ); ?></h4>
-											<p class="list-group-item-text text-white">
+										<div class="download-book-card__body">
+											<h3 class="download-book-card__title"><?php echo esc_html( get_the_title() ); ?></h3>
+											<p class="download-book-card__description">
 												<?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_content() ), 40, '... ' ) ); ?>
 											</p>
 										</div>

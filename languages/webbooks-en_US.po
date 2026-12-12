@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:18+0200\n"
+"POT-Creation-Date: 2026-12-12 22:29+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -148,6 +148,14 @@ msgstr "Submit comment"
 #: template-parts/download-links/result.php:38
 msgid "Download"
 msgstr "Download"
+
+#: download.php:70
+msgid "download.recommended"
+msgstr "Recommended books"
+
+#: download.php:71
+msgid "download.opens_new_tab"
+msgstr "Book pages open in a new tab."
 
 #: header.php:36 sidebar.php:12
 msgid "Toggle navigation"

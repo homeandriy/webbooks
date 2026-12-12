@@ -1,3 +1,7 @@
+## 2.3.5 / 2026-12-12
+- Downloads: replace blue recommendation panels with neutral book cards, teal headings, readable dark excerpts and compact cover spacing.
+- Mobile: keep covers beside the text, constrain excerpts to three lines and localize the recommendation heading and new-tab hint.
+
 ## 2.3.4 / 2026-12-12
 - Downloads: place the primary PDF action above advertising, with readable status text, a high-contrast button and a compact generated cloud-book illustration.
 - Downloads: hide progress after the countdown; show errors and retry only on failure, retry immediately and offer reload for expired sessions.

@@ -1,8 +1,8 @@
 /**
 * Theme Name: webbooks
 * Theme URI: https://github.com/homeandriy/webbooks
- * Version: 2.3.4
- * Template Version: 2.3.4
+ * Version: 2.3.5
+ * Template Version: 2.3.5
 * GitHub Theme URI: https://github.com/homeandriy/webbooks
 * GitHub Branch: master
 * Description: Шаблон для сайта Webbooks.com.ua
@@ -1836,6 +1836,27 @@ body > .header .logo .icon {
     .download-countdown__status { font-size: 18px; }
     .download-links__illustration { width: 144px; }
     .download-links__description { font-size: 14px; }
+}
+
+/* Book suggestions on the download page use the library's quiet teal palette. */
+.download-book-list { margin-bottom: 12px; }
+.download-page .download-book-card { display: block; padding: 16px; border: 1px solid #dbe6e6; border-radius: 10px; background: #fff; color: #173d40; text-decoration: none; }
+.download-page .download-book-card:hover { background: #f3f8f8; border-color: #18777d; }
+.download-page .download-book-card:focus-visible { outline: 3px solid #18777d; outline-offset: 3px; }
+.download-book-card__layout { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 20px; }
+.download-book-card__image { display: block; width: 96px; height: 134px; object-fit: contain; }
+.download-book-card__body { min-width: 0; }
+.download-page .download-book-card__title { margin: 0; color: #18777d; font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.download-page .download-book-card__description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 78ch; margin: 8px 0 0; color: #42545a; font-size: 15px; font-weight: 400; line-height: 1.6; }
+.download-recommendations { margin-top: 20px; }
+.download-page .download-recommendations__heading { margin: 0 0 4px; color: #173d40; font-size: 24px; line-height: 1.3; }
+.download-page .download-recommendations__hint { margin: 0 0 16px; color: #52666c; font-size: 14px; }
+@media (max-width: 575.98px) {
+    .download-page .download-book-card { padding: 12px; }
+    .download-book-card__layout { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px; }
+    .download-book-card__image { width: 64px; height: 90px; }
+    .download-page .download-book-card__title { font-size: 16px; }
+    .download-page .download-book-card__description { font-size: 14px; }
 }
 
 .yellow {
