@@ -1,8 +1,8 @@
 /**
 * Theme Name: webbooks
 * Theme URI: https://github.com/homeandriy/webbooks
- * Version: 2.3.6
- * Template Version: 2.3.6
+ * Version: 2.3.7
+ * Template Version: 2.3.7
 * GitHub Theme URI: https://github.com/homeandriy/webbooks
 * GitHub Branch: master
 * Description: Шаблон для сайта Webbooks.com.ua
@@ -1882,6 +1882,13 @@ body > .header .logo .icon {
     .recommended-book__body { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .recommended-book:hover .recommended-book__button::before, .recommended-book:focus-within .recommended-book__button::before { animation: none; } }
+
+.book-sidebar-recommendations > h3 { color: #173d40; font-size: 22px; line-height: 1.3; margin-bottom: 16px; }
+.book-sidebar-recommendations__list { display: grid; gap: 14px; }
+.book-sidebar-card .recommended-book__body { padding: 16px; }
+.book-sidebar-card .recommended-book__title { font-size: 17px; }
+.book-sidebar-card .recommended-book__title a { color: #18777d; }
+.book-sidebar-card .recommended-book__description { font-size: 14px; }
 
 .yellow {
     background-color: #FF5F00;

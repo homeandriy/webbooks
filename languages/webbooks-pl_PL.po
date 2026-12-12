@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:41+0200\n"
+"POT-Creation-Date: 2026-12-12 22:52+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -109,12 +109,10 @@ msgid "Total comments:"
 msgstr "Łącznie komentarzy:"
 
 #: comments.php:32 src/Theme/Setup.php:205 template-parts/book-carousel.php:24
-#: template/image-gallery.php:37
 msgid "Previous"
 msgstr "Poprzedni"
 
 #: comments.php:33 src/Theme/Setup.php:206 template-parts/book-carousel.php:26
-#: template/image-gallery.php:42
 msgid "Next"
 msgstr "Następny"
 
@@ -235,7 +233,7 @@ msgstr "Nieprawidłowy identyfikator wpisu."
 #: template-parts/ajax/post-preview-modal.php:14
 #: template-parts/ajax/post-preview-modal.php:21
 #: template-parts/footer/modals.php:15 template-parts/footer/modals.php:24
-#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:63
+#: template-parts/forms/mobile-search-modal.php:6
 #: template/partials/language-switcher-mobile.php:58
 msgid "Close"
 msgstr "Zamknij"
@@ -551,6 +549,7 @@ msgid "Recommended books:"
 msgstr "Polecane książki:"
 
 #: page.php:66 template-parts/category-book-cards.php:24
+#: template-parts/sidebar-book-cards.php:15
 msgid "View"
 msgstr "Zobacz"
 
@@ -669,7 +668,7 @@ msgstr "Spodobał Ci się ten artykuł lub książka? Podziel się ze znajomymi:
 msgid "Comments"
 msgstr "Komentarze"
 
-#: single-post-type.php:69 single.php:239
+#: single-post-type.php:69 single.php:240
 msgid "See also:"
 msgstr "Zobacz też:"
 
@@ -1217,24 +1216,41 @@ msgstr "Szukaj książek"
 msgid "Book selection filter for you"
 msgstr "Filtr doboru książek dla Ciebie"
 
-#: template/image-gallery.php:39
-msgid "Zoom"
+#: template/image-gallery.php:26 template/image-gallery.php:52
+msgid "gallery.previous"
+msgstr "Poprzednie zdjęcie"
+
+#: template/image-gallery.php:38 template/image-gallery.php:56
+msgid "gallery.next"
+msgstr "Następne zdjęcie"
+
+#: template/image-gallery.php:42 template/image-gallery.php:47
+msgid "gallery.position"
+msgstr "Zdjęcie %1$d z %2$d"
+
+#: template/image-gallery.php:43
+msgid "gallery.enlarge"
 msgstr "Powiększ"
 
-#: template/image-gallery.php:40
-msgid "Open gallery"
-msgstr "Otwórz galerię"
-
-#: template/image-gallery.php:50
-#, php-format
-msgid "Image %d"
-msgstr "Obraz %d"
+#: template/image-gallery.php:48
+msgid "gallery.close"
+msgstr "Zamknij"
 
 #: template/partials/language-switcher-mobile.php:36
 #: template/partials/language-switcher-mobile.php:43
 #: template/partials/language-switcher.php:36
 msgid "Language switcher"
 msgstr "Przełącznik języka"
+
+#~ msgid "Zoom"
+#~ msgstr "Powiększ"
+
+#~ msgid "Open gallery"
+#~ msgstr "Otwórz galerię"
+
+#, php-format
+#~ msgid "Image %d"
+#~ msgstr "Obraz %d"
 
 #~ msgid ""
 #~ "Original article link (if specified or if this article is not authored by "

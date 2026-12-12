@@ -106,6 +106,10 @@ try {
 	$assert( str_contains( $first_gallery, '&quot; onerror=&quot;' ) && ! str_contains( $first_gallery, 'alt="" onerror=' ), 'Gallery attribute injection is escaped and malformed attachment IDs are ignored' );
 	$assert( $first_gallery !== $second_gallery && str_contains( $second_gallery, 'book-gallery' ), 'Multiple galleries render with independent IDs' );
 	$assert( str_contains( $first_gallery, 'swiper-zoom-container' ) && str_contains( $first_gallery, '<dialog' ) && ! str_contains( $first_gallery, 'fancybox' ), 'Book gallery renders Swiper Zoom and native dialog markup' );
+	$assert( substr_count( $first_gallery, 'data-gallery-prev' ) === 0 && str_contains( $first_gallery, 'data-gallery-expand' ), 'A single image can open the lightbox without redundant arrows' );
+	update_post_meta( $book, 'gallery', array( array( 'url' => 'https://example.test/one.png' ), array( 'url' => 'https://example.test/two.png' ) ) );
+	$multiple_gallery = webbooks_render_book_gallery( get_post( $book ) );
+	$assert( substr_count( $multiple_gallery, 'data-gallery-prev' ) === 2 && substr_count( $multiple_gallery, 'data-gallery-next' ) === 2, 'Main gallery and lightbox have independent previous and next controls' );
 	delete_post_meta( $book, 'gallery' );
 	$assert( apply_filters( 'post_gallery', 'existing gallery', array(), 1 ) === 'existing gallery', 'Core gallery filter preserved' );
 	$comment = wp_insert_comment( array( 'comment_post_ID' => $book, 'comment_author' => 'Guest', 'comment_author_email' => 'guest@example.test', 'comment_content' => 'Pending', 'comment_approved' => 0 ) );

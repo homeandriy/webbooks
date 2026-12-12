@@ -1,95 +1,94 @@
 import Swiper from 'swiper';
-import { A11y, Navigation, Thumbs, Zoom } from 'swiper/modules';
+import { A11y, Navigation, Zoom } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/a11y';
 import 'swiper/css/zoom';
-import '../assets/css/carousels.css';
 import '../assets/css/gallery.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function createViewer(root, main, thumbs = null, initialSlide = 0) {
-  const previous = root.querySelector('[data-gallery-prev]');
-  const next = root.querySelector('[data-gallery-next]');
-  const zoom = root.querySelector('[data-gallery-zoom]');
-  const slider = new Swiper(main, {
-    modules: [A11y, Navigation, Thumbs, Zoom],
-    initialSlide,
-    slidesPerView: 1,
-    speed: reducedMotion ? 0 : 300,
-    watchOverflow: true,
-    zoom: {maxRatio: 3, toggle: true, panOnMouseMove: true},
-    navigation: {prevEl: previous, nextEl: next},
-    thumbs: thumbs ? {swiper: thumbs} : undefined,
-    a11y: {
-      prevSlideMessage: previous?.getAttribute('aria-label') || '',
-      nextSlideMessage: next?.getAttribute('aria-label') || '',
-    },
-  });
-  zoom.addEventListener('click', () => slider.zoom.toggle());
-  slider.on('zoomChange', (_swiper, scale) => zoom.setAttribute('aria-pressed', String(scale > 1)));
-  root.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); slider.slideNext(); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); event.stopPropagation(); slider.slidePrev(); }
-  });
-  return slider;
+
+function createViewer(stage, main, counter, initialSlide = 0, zoom = false) {
+    const count = main.querySelectorAll('.swiper-slide').length;
+    const previous = stage.querySelector('[data-gallery-prev]');
+    const next = stage.querySelector('[data-gallery-next]');
+    const slider = new Swiper(main, {
+        modules: [A11y, Navigation, Zoom],
+        initialSlide,
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        longSwipesRatio: 0.2,
+        threshold: 8,
+        loop: count > 1,
+        speed: reducedMotion ? 0 : 300,
+        watchOverflow: true,
+        zoom: zoom ? {maxRatio: 3, toggle: true, panOnMouseMove: false} : false,
+        navigation: {prevEl: previous, nextEl: next},
+        a11y: {
+            prevSlideMessage: previous?.getAttribute('aria-label') || '',
+            nextSlideMessage: next?.getAttribute('aria-label') || '',
+        },
+    });
+    const updateCounter = () => {
+        counter.textContent = (slider.realIndex + 1) + ' / ' + count;
+        counter.setAttribute('aria-label', counter.dataset.position
+            .replace('%1$d', String(slider.realIndex + 1)).replace('%2$d', String(count)));
+    };
+    slider.on('realIndexChange', updateCounter);
+    updateCounter();
+    return slider;
 }
 
-document.querySelectorAll('[data-book-gallery]').forEach(root => {
-  const thumbsNode = root.querySelector('.book-gallery-thumbs');
-  const thumbs = thumbsNode ? new Swiper(thumbsNode, {
-    slidesPerView: 3,
-    spaceBetween: 8,
-    watchSlidesProgress: true,
-    watchOverflow: true,
-    speed: reducedMotion ? 0 : 300,
-  }) : null;
-  const viewer = createViewer(root, root.querySelector('.book-gallery-main'), thumbs);
-  if (thumbsNode) {
-    thumbsNode.addEventListener('click', event => {
-      const link = event.target.closest('[data-gallery-index]');
-      if (!link) return;
-      event.preventDefault();
-      viewer.slideTo(Number(link.dataset.galleryIndex));
-    });
-    const markThumb = () => {
-      thumbsNode.querySelectorAll('[data-gallery-index]').forEach(link => {
-        if (Number(link.dataset.galleryIndex) === viewer.activeIndex) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    };
-    viewer.on('slideChange', markThumb);
-    markThumb();
-  }
+function navigate(event, viewer) {
+    if (!viewer || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === 'ArrowRight') viewer.slideNext();
+    else viewer.slidePrev();
+}
 
-  const dialog = root.querySelector('dialog');
-  let expandedViewer = null;
-  root.querySelector('[data-gallery-expand]').addEventListener('click', () => {
-    if (dialog.open) return;
-    const content = dialog.querySelector('[data-gallery-dialog-content]');
-    content.replaceChildren();
-    const main = root.querySelector('.book-gallery-main').cloneNode(true);
-    main.removeAttribute('style');
-    main.className = 'swiper book-gallery-main';
-    const wrapper = main.querySelector('.swiper-wrapper');
-    wrapper.removeAttribute('style');
-    wrapper.removeAttribute('id');
-    main.querySelectorAll('.swiper-slide, .swiper-zoom-container, img').forEach(node => node.removeAttribute('style'));
-    main.querySelectorAll('.swiper-slide').forEach(node => { node.className = 'swiper-slide'; });
-    const controls = root.querySelector('.book-gallery-controls').cloneNode(true);
-    controls.querySelector('[data-gallery-expand]').remove();
-    controls.querySelector('[data-gallery-zoom]').setAttribute('aria-pressed', 'false');
-    content.append(main, controls);
-    dialog.showModal();
-    expandedViewer = createViewer(content, main, null, viewer.activeIndex);
-  });
-  dialog.querySelector('[data-gallery-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => {
-    if (expandedViewer) {
-      viewer.slideTo(expandedViewer.activeIndex, 0);
-      expandedViewer.destroy(true, true);
-      expandedViewer = null;
-    }
-    dialog.querySelector('[data-gallery-dialog-content]').replaceChildren();
-  });
-});
+export function initializeGalleries() {
+    document.querySelectorAll('[data-book-gallery]').forEach(root => {
+        if (root.dataset.initialized) return;
+        root.dataset.initialized = 'true';
+        const stage = root.querySelector('[data-gallery-stage]');
+        const main = stage.querySelector('.book-gallery-main');
+        // Save uninitialized markup: loop mode can reorder live slides.
+        const pristineMain = main.cloneNode(true);
+        const viewer = createViewer(stage, main, root.querySelector('[data-gallery-counter]'));
+        const dialog = root.querySelector('dialog');
+        const dialogStage = dialog.querySelector('[data-gallery-dialog-stage]');
+        const content = dialog.querySelector('[data-gallery-dialog-content]');
+        const expand = root.querySelector('[data-gallery-expand]');
+        let expandedViewer = null;
+
+        function openDialog() {
+            if (dialog.open) return;
+            const expandedMain = pristineMain.cloneNode(true);
+            content.replaceChildren(expandedMain);
+            dialog.showModal();
+            expandedViewer = createViewer(dialogStage, expandedMain,
+                dialog.querySelector('[data-gallery-dialog-counter]'), viewer.realIndex, true);
+        }
+        expand.addEventListener('click', openDialog);
+        main.addEventListener('click', event => {
+            if (event.target instanceof HTMLImageElement && viewer.allowClick) openDialog();
+        });
+        stage.addEventListener('keydown', event => navigate(event, viewer));
+        dialog.addEventListener('keydown', event => navigate(event, expandedViewer));
+        dialog.querySelector('[data-gallery-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+            if (expandedViewer) {
+                viewer.slideToLoop(expandedViewer.realIndex, 0);
+                expandedViewer.destroy(true, true);
+                expandedViewer = null;
+            }
+            content.replaceChildren();
+            expand.focus({preventScroll: true});
+        });
+    });
+}
+
+initializeGalleries();

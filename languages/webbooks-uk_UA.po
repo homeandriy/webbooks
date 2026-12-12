@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:41+0200\n"
+"POT-Creation-Date: 2026-12-12 22:52+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -107,12 +107,10 @@ msgid "Total comments:"
 msgstr "Всього коментарів:"
 
 #: comments.php:32 src/Theme/Setup.php:205 template-parts/book-carousel.php:24
-#: template/image-gallery.php:37
 msgid "Previous"
 msgstr "Попередній"
 
 #: comments.php:33 src/Theme/Setup.php:206 template-parts/book-carousel.php:26
-#: template/image-gallery.php:42
 msgid "Next"
 msgstr "Наступний"
 
@@ -233,7 +231,7 @@ msgstr "Недійсний ID запису."
 #: template-parts/ajax/post-preview-modal.php:14
 #: template-parts/ajax/post-preview-modal.php:21
 #: template-parts/footer/modals.php:15 template-parts/footer/modals.php:24
-#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:63
+#: template-parts/forms/mobile-search-modal.php:6
 #: template/partials/language-switcher-mobile.php:58
 msgid "Close"
 msgstr "Закрити"
@@ -547,6 +545,7 @@ msgid "Recommended books:"
 msgstr "Рекомендовані книги:"
 
 #: page.php:66 template-parts/category-book-cards.php:24
+#: template-parts/sidebar-book-cards.php:15
 msgid "View"
 msgstr "Переглянути"
 
@@ -665,7 +664,7 @@ msgstr "Сподобалась стаття чи книга? Поділітьс�
 msgid "Comments"
 msgstr "Коментарі"
 
-#: single-post-type.php:69 single.php:239
+#: single-post-type.php:69 single.php:240
 msgid "See also:"
 msgstr "Дивіться також:"
 
@@ -1212,24 +1211,41 @@ msgstr "Шукати книги"
 msgid "Book selection filter for you"
 msgstr "Фільтр підбору книг для вас"
 
-#: template/image-gallery.php:39
-msgid "Zoom"
+#: template/image-gallery.php:26 template/image-gallery.php:52
+msgid "gallery.previous"
+msgstr "Попереднє фото"
+
+#: template/image-gallery.php:38 template/image-gallery.php:56
+msgid "gallery.next"
+msgstr "Наступне фото"
+
+#: template/image-gallery.php:42 template/image-gallery.php:47
+msgid "gallery.position"
+msgstr "Фото %1$d із %2$d"
+
+#: template/image-gallery.php:43
+msgid "gallery.enlarge"
 msgstr "Збільшити"
 
-#: template/image-gallery.php:40
-msgid "Open gallery"
-msgstr "Відкрити галерею"
-
-#: template/image-gallery.php:50
-#, php-format
-msgid "Image %d"
-msgstr "Зображення %d"
+#: template/image-gallery.php:48
+msgid "gallery.close"
+msgstr "Закрити"
 
 #: template/partials/language-switcher-mobile.php:36
 #: template/partials/language-switcher-mobile.php:43
 #: template/partials/language-switcher.php:36
 msgid "Language switcher"
 msgstr "Перемикач мови"
+
+#~ msgid "Zoom"
+#~ msgstr "Збільшити"
+
+#~ msgid "Open gallery"
+#~ msgstr "Відкрити галерею"
+
+#, php-format
+#~ msgid "Image %d"
+#~ msgstr "Зображення %d"
 
 #~ msgid ""
 #~ "Original article link (if specified or if this article is not authored by "

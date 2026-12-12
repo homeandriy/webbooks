@@ -1,3 +1,9 @@
+## 2.3.7 / 2026-12-12
+- Book sidebar: match the category cards with teal titles, dark excerpts and clear icon actions.
+- Gallery: center photos between styled arrows, advance one image in a loop and open the current photo with a magnifier action.
+- Lightbox: preserve native dialog markup, support circular navigation, keyboard and touch gestures, and synchronize the selected photo on close.
+- Touch: accept deliberate slow swipes from 20% of the photo width.
+
 ## 2.3.6 / 2026-12-12
 - Book pages: use a responsive recommendation grid with larger covers, readable excerpts and equal-height cards with aligned primary actions.
 - Actions: add book icons, white labels on teal buttons and a single 0.8-second left-to-right glint along the top edge on card hover or keyboard focus.

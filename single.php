@@ -232,10 +232,11 @@ $book_meta_fallback = __( 'Not specified', 'webbooks' );
 						<div class="col-md-12 col-lg-3 col-xl-3">
 							<div class="card wb-panel  mrg-t">
 								<div class="card-body">
-										<?php echo wp_kses_post( webbooks_render_book_gallery( $post ) ); ?>
+										<?php // The gallery template escapes every dynamic value and contains native dialog markup.
+										echo webbooks_render_book_gallery( $post ); ?>
 								</div>
 							</div>
-							<div class="info-block">
+							<div class="info-block book-sidebar-recommendations">
 								<h3><?php esc_html_e( 'See also:', 'webbooks' ); ?></h3>
 								<?php
 								$related = webbooks_related_query( array(
@@ -247,22 +248,7 @@ $book_meta_fallback = __( 'Not specified', 'webbooks' );
 
 									) );
 								?>
-								<?php if ( $related->have_posts() ) : ?>
-									<?php while ( $related->have_posts() ) : ?>
-										<?php $related->the_post(); ?>
-										<div class="list-group">
-											<a href="<?php echo esc_url( get_the_permalink() ); ?>" class="list-group-item">
-												<h4 class="book-heading">
-													<i class="fa fa-arrow-circle-right"></i>
-													<?php echo esc_html( get_the_title() ); ?>
-												</h4>
-												<p class="list-group-item-text">
-													<?php echo wp_kses_post( wp_trim_words( get_the_content(), 10, ' ...' ) ); ?>
-												</p>
-											</a>
-										</div>
-									<?php endwhile; ?>
-								<?php endif; ?>
+								<?php include get_template_directory() . '/template-parts/sidebar-book-cards.php'; ?>
 								<?php wp_reset_postdata(); ?>
 							</div>
 						</div>
