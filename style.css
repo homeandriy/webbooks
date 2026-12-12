@@ -1,8 +1,8 @@
 /**
 * Theme Name: webbooks
 * Theme URI: https://github.com/homeandriy/webbooks
- * Version: 2.3.3
- * Template Version: 2.3.3
+ * Version: 2.3.4
+ * Template Version: 2.3.4
 * GitHub Theme URI: https://github.com/homeandriy/webbooks
 * GitHub Branch: master
 * Description: Шаблон для сайта Webbooks.com.ua
@@ -1806,41 +1806,36 @@ body > .header .logo .icon {
     background-color: #AEBC2F;
 }
 
-.download-countdown {
-    color: #fff;
+/* Download flow: scoped states, independent of Bootstrap visibility utilities. */
+.download-panel {
+    background: #f3f8f8;
+    color: #173d40;
     text-align: center;
-    padding: 10px 0;
+    padding: clamp(20px, 4vw, 36px);
 }
+.download-countdown { color: #173d40; text-align: center; }
+.download-panel [hidden] { display: none !important; }
+.download-countdown__status { color: #173d40; font-size: 22px; font-weight: 700; margin: 0 0 12px; line-height: 1.4; }
+.download-countdown__seconds { color: #365b5e; font-size: 16px; margin: 0 0 12px; }
+.download-countdown__progress { display: block; width: 100%; max-width: 560px; height: 10px; margin: 0 auto; accent-color: #18777d; }
+.download-countdown__error { color: #9c2020; background: #fff0f0; border: 1px solid #d99797; padding: 12px; margin: 12px auto; max-width: 560px; }
+.download-countdown__retry { min-height: 44px; margin-top: 12px; }
+.download-links:empty { display: none; }
+.download-links__items { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.download-links__item { flex: 1 1 260px; max-width: 560px; min-width: 0; }
+.download-panel .download-links__button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; width: 100%; max-width: 360px; padding: 12px 24px; margin: 0; background: #18777d; border: 2px solid #18777d; color: #fff; font-size: 18px; font-weight: 700; white-space: normal; }
+.download-panel .download-links__button:hover { background: #125b60; border-color: #125b60; color: #fff; }
+.download-panel .download-links__button:focus-visible, .download-countdown__retry:focus-visible { outline: 3px solid #173d40; outline-offset: 4px; }
+.download-links__description { color: #365b5e; margin: 12px 0 16px; line-height: 1.5; }
+.download-links__source { color: #365b5e; margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.download-links__illustration { display: block; width: 180px; max-width: 100%; height: auto; margin: 8px auto; border-radius: 8px; }
 
-.download-countdown__status {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-}
-
-.download-countdown__progress {
-    max-width: 560px;
-    margin: 0 auto 10px;
-    height: 18px;
-}
-
-.download-countdown__bar {
-    transition: width .3s ease;
-}
-
-.download-countdown__seconds {
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.download-countdown__error {
-    margin: 10px auto;
-    max-width: 560px;
-}
-
-.download-countdown__retry {
-    margin-top: 6px;
+@media (max-width: 575.98px) {
+    .download-page .entry-title { font-size: 24px; line-height: 1.25; }
+    .download-page .download-panel { padding: 16px; }
+    .download-countdown__status { font-size: 18px; }
+    .download-links__illustration { width: 144px; }
+    .download-links__description { font-size: 14px; }
 }
 
 .yellow {

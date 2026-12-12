@@ -37,6 +37,11 @@ Counters migrate _views_count lazily into dedicated tables. New counts are read 
 
 == Changelog ==
 
+= 2.3.4 =
+* Make the download action visible above advertisements, add a cloud-book illustration and improve status/button contrast.
+* Correct countdown, hidden error/retry states and session-expiry feedback; translate the download flow into UK/RU/PL/EN.
+
+
 = 2.3.3 =
 * Require PHP 8.5, refresh Composer dependencies and package release ZIPs using the PHP 8.5 container.
 

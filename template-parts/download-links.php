@@ -5,16 +5,19 @@
  * @var array{link:string,name:string,description?:string} $source
  */
 ?>
-<div class="container-fluid mrg-tb"><div class="row">
+<div class="download-links__items">
 	<?php if ( ! $sources ) : ?>
-		<div class="alert alert-warning" role="alert"><?php esc_html_e( 'Download links are unavailable.', 'webbooks' ); ?></div>
+		<p role="alert"><?php esc_html_e( 'Download links are unavailable.', 'webbooks' ); ?></p>
 	<?php else : ?>
 		<?php foreach ( $sources as $source ) : ?>
-			<div class="col-md-6 col-lg-4"><div class="card theme-thumbnail"><div class="card-body">
-				<h3><?php echo esc_html( $source['name'] ); ?></h3>
-                <?php if (!empty($source['description'])) : ?><p><?php echo esc_html($source['description']); ?></p><?php endif; ?>
-				<p><a href="<?php echo esc_url( $source['link'] ); ?>" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Download', 'webbooks' ); ?></a></p>
-			</div></div></div>
+			<div class="download-links__item">
+				<h2 class="download-links__source"><?php echo esc_html( $source['name'] ); ?></h2>
+				<img class="download-links__illustration" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cloud-book-download.webp' ); ?>" width="630" height="420" alt="" decoding="async">
+				<?php if ( ! empty( $source['description'] ) ) : ?>
+					<p class="download-links__description"><?php echo esc_html( $source['description'] ); ?></p>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $source['link'] ); ?>" class="btn btn-primary download-links__button" target="_blank" rel="noopener noreferrer"><?php echo esc_html( ! empty( $source['description'] ) ? __( 'download.button', 'webbooks' ) : __( 'Download', 'webbooks' ) ); ?></a>
+			</div>
 		<?php endforeach; ?>
 	<?php endif; ?>
-</div></div>
+</div>

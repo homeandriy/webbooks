@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 01:23+0300\n"
+"POT-Creation-Date: 2026-12-12 22:18+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -109,12 +109,12 @@ msgid "Total comments:"
 msgstr "Łącznie komentarzy:"
 
 #: comments.php:32 src/Theme/Setup.php:205 template-parts/book-carousel.php:24
-#: template/image-gallery.php:61
+#: template/image-gallery.php:37
 msgid "Previous"
 msgstr "Poprzedni"
 
 #: comments.php:33 src/Theme/Setup.php:206 template-parts/book-carousel.php:26
-#: template/image-gallery.php:66
+#: template/image-gallery.php:42
 msgid "Next"
 msgstr "Następny"
 
@@ -144,8 +144,8 @@ msgstr "Anuluj odpowiedź"
 msgid "Submit comment"
 msgstr "Wyślij komentarz"
 
-#: download.php:25 inc/ajax/download.php:14 single-post-type.php:108
-#: template-parts/download-links.php:11
+#: download.php:25 inc/ajax/download.php:14
+#: template-parts/download-links.php:19
 #: template-parts/download-links/result.php:38
 msgid "Download"
 msgstr "Pobierz"
@@ -163,23 +163,23 @@ msgstr "Przełącz nawigację"
 msgid "Search"
 msgstr "Szukaj"
 
-#: header.php:63
+#: header.php:58
 msgid "You are logged in as:"
 msgstr "Jesteś zalogowany jako:"
 
-#: header.php:71
+#: header.php:66
 msgid "Info"
 msgstr "Informacje"
 
-#: header.php:72
+#: header.php:67
 msgid "Logout"
 msgstr "Wyloguj"
 
-#: header.php:84 header.php:88 portfolio-good.php:34 sidebar.php:58
+#: header.php:79 header.php:83 portfolio-good.php:34 sidebar.php:58
 msgid "Support the project"
 msgstr "Wesprzyj projekt"
 
-#: header.php:91 template-parts/footer/modals.php:2
+#: header.php:86 template-parts/footer/modals.php:2
 msgid "Contact us"
 msgstr "Skontaktuj się z nami"
 
@@ -206,7 +206,7 @@ msgstr "Dla każdej karty płatniczej podaj prawidłowy numer i typ."
 msgid "Theme Settings"
 msgstr "Ustawienia motywu"
 
-#: inc/ajax/download.php:20
+#: inc/ajax/download.php:18
 #, fuzzy
 msgid "Buy"
 msgstr "Kup"
@@ -214,7 +214,7 @@ msgstr "Kup"
 #: inc/ajax/search.php:7 inc/ajax/search.php:78 inc/ajax/search.php:159
 #: src/Ajax/SearchController.php:48 src/Ajax/SearchController.php:105
 #: src/Ajax/SearchController.php:273 src/Ajax/SearchController.php:368
-#: src/Ajax/SearchController.php:391 src/Support/AuthorSupport.php:507
+#: src/Ajax/SearchController.php:391 src/Support/AuthorSupport.php:512
 msgid "Invalid security token."
 msgstr "Nieprawidłowy token bezpieczeństwa."
 
@@ -227,7 +227,7 @@ msgstr "Nieprawidłowy identyfikator wpisu."
 #: template-parts/ajax/post-preview-modal.php:14
 #: template-parts/ajax/post-preview-modal.php:21
 #: template-parts/footer/modals.php:15 template-parts/footer/modals.php:24
-#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:87
+#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:63
 #: template/partials/language-switcher-mobile.php:58
 msgid "Close"
 msgstr "Zamknij"
@@ -254,38 +254,86 @@ msgstr ""
 msgid "Loading..."
 msgstr "Wczytywanie wyników…"
 
+#: inc/assets.php:58 template-parts/download-status.php:8
+msgid "download.counting"
+msgstr "Przygotowujemy link do pobrania…"
+
+#: inc/assets.php:59
+msgid "download.checking"
+msgstr "Sprawdzamy link…"
+
+#: inc/assets.php:60
+msgid "download.ready"
+msgstr "Link jest gotowy."
+
 #: inc/assets.php:61
+msgid "download.failed"
+msgstr "Nie udało się przygotować pobierania."
+
+#: inc/assets.php:62
+msgid "download.seconds"
+msgstr "Link będzie dostępny za %d s."
+
+#: inc/assets.php:63 template-parts/download-status.php:12
+msgid "download.retry"
+msgstr "Spróbuj ponownie"
+
+#: inc/assets.php:64
+msgid "download.reload"
+msgstr "Odśwież stronę"
+
+#: inc/assets.php:65
+msgid "download.expired"
+msgstr "Sesja wygasła. Odśwież stronę."
+
+#: inc/assets.php:66
+msgid "download.network_error"
+msgstr "Nie udało się połączyć z serwerem. Spróbuj ponownie."
+
+#: inc/assets.php:67
+msgid "download.unavailable"
+msgstr "Linki do pobrania są obecnie niedostępne."
+
+#: inc/assets.php:68
+msgid "download.invalid"
+msgstr "Nieprawidłowy link do pobrania."
+
+#: inc/assets.php:69
+msgid "download.home"
+msgstr "Strona główna"
+
+#: inc/assets.php:75
 msgid "Loading results..."
 msgstr "Wczytywanie wyników…"
 
-#: inc/assets.php:62
+#: inc/assets.php:76
 #, php-format
 msgid "Found results: %d"
 msgstr "Znalezione wyniki: %d"
 
-#: inc/assets.php:63 template-parts/forms/main-search.php:4
+#: inc/assets.php:77 template-parts/forms/main-search.php:4
 #: template-parts/forms/mobile-search-modal.php:21
 #, php-format
 msgid "Type at least %d characters to search."
 msgstr "Wpisz co najmniej %d znaki, aby wyszukać."
 
-#: inc/assets.php:64
+#: inc/assets.php:78
 msgid "Could not load results. Please try again."
 msgstr "Nie udało się wczytać wyników. Spróbuj ponownie."
 
-#: inc/assets.php:65
+#: inc/assets.php:79
 msgid "Your session has expired. Reload the page to search again."
 msgstr "Sesja wygasła. Odśwież stronę, aby wyszukać ponownie."
 
-#: inc/assets.php:66 src/Assets/AssetManager.php:57
+#: inc/assets.php:80 src/Assets/AssetManager.php:57
 msgid "Try again"
 msgstr "Spróbuj ponownie"
 
-#: inc/assets.php:67
+#: inc/assets.php:81
 msgid "Reload page"
 msgstr "Odśwież stronę"
 
-#: inc/assets.php:299 src/Assets/AssetManager.php:387
+#: inc/assets.php:313 src/Assets/AssetManager.php:387
 msgid ""
 "Webbooks: Vite manifest is missing (dist/.vite/manifest.json). The theme is "
 "running in fallback mode."
@@ -293,23 +341,23 @@ msgstr ""
 "Webbooks: brak manifestu Vite (dist/.vite/manifest.json). Motyw działa w "
 "trybie awaryjnym."
 
-#: inc/assets.php:428 src/Assets/AssetManager.php:93
+#: inc/assets.php:442 src/Assets/AssetManager.php:93
 msgid "Loading payment details…"
 msgstr "Ładowanie danych płatniczych…"
 
-#: inc/assets.php:429 src/Assets/AssetManager.php:94
+#: inc/assets.php:443 src/Assets/AssetManager.php:94
 msgid "Payment details are not available yet."
 msgstr "Dane płatnicze nie są jeszcze dostępne."
 
-#: inc/assets.php:430 src/Assets/AssetManager.php:95
+#: inc/assets.php:444 src/Assets/AssetManager.php:95
 msgid "Unable to load the details. Please try again."
 msgstr "Nie udało się załadować danych. Spróbuj ponownie."
 
-#: inc/assets.php:431 src/Assets/AssetManager.php:96
+#: inc/assets.php:445 src/Assets/AssetManager.php:96
 msgid "Copy card number"
 msgstr "Kopiuj numer karty"
 
-#: inc/assets.php:432 src/Assets/AssetManager.php:97
+#: inc/assets.php:446 src/Assets/AssetManager.php:97
 msgid "Copied"
 msgstr "Skopiowano"
 
@@ -408,6 +456,10 @@ msgstr "Skonfiguruj cookie"
 #, fuzzy
 msgid "Our partner"
 msgstr "Nasi partnerzy"
+
+#: inc/post-templates.php:37 template-parts/article/breadcrumbs.php:15
+msgid "Home"
+msgstr "Strona główna"
 
 #. translators: %s: Term name.
 #: inc/seo.php:84 src/Seo/MetaTags.php:122
@@ -601,62 +653,15 @@ msgstr "Książki"
 msgid "Articles"
 msgstr "Artykuły"
 
-#: single-post-type.php:38 single.php:46
-msgid "Description"
-msgstr "Opis"
-
-#: single-post-type.php:39 single.php:47
-msgid "Description/Download"
-msgstr "Opis/Pobieranie"
-
-#: single-post-type.php:58
+#: single-post-type.php:42
 msgid "Did you like this article or book? Share it with your friends:"
 msgstr "Spodobał Ci się ten artykuł lub książka? Podziel się ze znajomymi:"
 
-#: single-post-type.php:65
+#: single-post-type.php:51
 msgid "Comments"
 msgstr "Komentarze"
 
-#: single-post-type.php:80 single.php:92
-msgid "Category:"
-msgstr "Kategoria:"
-
-#: single-post-type.php:90 single.php:109
-msgid "Status:"
-msgstr "Status:"
-
-#: single-post-type.php:99
-msgid ""
-"Original article link (if specified or if this article is not authored by us)"
-msgstr "Link do oryginalnego artykułu (jeśli podany lub artykuł nie jest nasz)"
-
-#: single-post-type.php:112
-msgid "Submitted by"
-msgstr "Dodał"
-
-#. translators: %s: Site link.
-#: single-post-type.php:128
-#, php-format
-msgid ""
-"Articles published on %s are provided with source links. The site "
-"administration is not responsible for your use of these materials."
-msgstr ""
-"Artykuły opublikowane na %s zawierają linki do źródeł. Administracja strony "
-"nie ponosi odpowiedzialności za wykorzystanie tych materiałów."
-
-#: single-post-type.php:139
-msgid "Comment"
-msgstr "Komentarz"
-
-#: single-post-type.php:140
-msgid "Enter comment"
-msgstr "Wpisz komentarz"
-
-#: single-post-type.php:142
-msgid "Submit"
-msgstr "Wyślij"
-
-#: single-post-type.php:154 single.php:263
+#: single-post-type.php:69 single.php:263
 msgid "See also:"
 msgstr "Zobacz też:"
 
@@ -673,9 +678,17 @@ msgstr ""
 "praw. Administracja strony nie ponosi odpowiedzialności za wykorzystanie "
 "tych materiałów."
 
-#: single.php:14 src/Book/BookMeta.php:25 src/Book/BookMeta.php:29
+#: single.php:14 src/Book/BookMeta.php:43 src/Book/BookMeta.php:47
 msgid "Not specified"
 msgstr "Nie określono"
+
+#: single.php:46
+msgid "Description"
+msgstr "Opis"
+
+#: single.php:47
+msgid "Description/Download"
+msgstr "Opis/Pobieranie"
 
 #: single.php:48
 msgid "Discussions"
@@ -699,6 +712,10 @@ msgstr "Autor:"
 msgid "Publication year:"
 msgstr "Rok wydania:"
 
+#: single.php:92
+msgid "Category:"
+msgstr "Kategoria:"
+
 #: single.php:101 template-parts/ajax/global-search-results.php:37
 #: template-parts/search-results.php:18
 msgid "Publisher:"
@@ -708,6 +725,10 @@ msgstr "Wydawca:"
 #: template-parts/cards/book-card.php:31 template-parts/search-results.php:19
 msgid "Language:"
 msgstr "Język:"
+
+#: single.php:109
+msgid "Status:"
+msgstr "Status:"
 
 #: single.php:113 template-parts/cards/book-card.php:33
 msgid "Format:"
@@ -805,11 +826,16 @@ msgstr "Wystąpił problem z siecią lub serwerem. Kliknij „Spróbuj ponownie�
 msgid "Download link is ready."
 msgstr "Link do pobrania jest gotowy."
 
-#: src/Book/DownloadLinks.php:10
+#: src/Book/DownloadLinks.php:21 src/Book/DownloadLinks.php:31
 msgid "Cloud storage"
-msgstr ""
+msgstr "Chmura"
 
-#: src/Book/DownloadLinks.php:28
+#: src/Book/DownloadLinks.php:22
+#, fuzzy
+msgid "downloads.valid_for_hour"
+msgstr "Nieprawidłowy link do pobrania."
+
+#: src/Book/DownloadLinks.php:62
 msgid "The requested book is unavailable."
 msgstr "Żądana książka jest niedostępna."
 
@@ -841,7 +867,7 @@ msgstr "Ukraiński"
 msgid "English"
 msgstr "Angielski"
 
-#: src/Domain/Book/Language.php:20 src/Support/AuthorSupport.php:240
+#: src/Domain/Book/Language.php:20 src/Support/AuthorSupport.php:245
 msgid "Other"
 msgstr "Inny"
 
@@ -862,31 +888,31 @@ msgstr ""
 msgid "Authentication is required for this endpoint."
 msgstr ""
 
-#: src/Support/AuthorSupport.php:236
+#: src/Support/AuthorSupport.php:241
 msgid "Master"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:237
+#: src/Support/AuthorSupport.php:242
 msgid "Visa"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:238
+#: src/Support/AuthorSupport.php:243
 msgid "MasterCard"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:239
+#: src/Support/AuthorSupport.php:244
 msgid "Union"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:431
+#: src/Support/AuthorSupport.php:436
 msgid "Telegram contact is unavailable."
 msgstr "Kontakt na Telegramie jest niedostępny."
 
-#: src/Support/AuthorSupport.php:484
+#: src/Support/AuthorSupport.php:489
 msgid "Monobank jar"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:489
+#: src/Support/AuthorSupport.php:494
 msgid "PrivatBank envelope"
 msgstr ""
 
@@ -911,7 +937,7 @@ msgstr ""
 msgid "Primary navigation"
 msgstr "Główna nawigacja"
 
-#: src/Theme/Setup.php:171 template-parts/layout/site-footer.php:13
+#: src/Theme/Setup.php:171
 msgid "Footer navigation"
 msgstr "Nawigacja w stopce"
 
@@ -986,6 +1012,26 @@ msgstr "Znalezione wyniki:"
 msgid "Blog articles"
 msgstr "Artykuły blogowe"
 
+#: template-parts/article/breadcrumbs.php:10
+msgid "Breadcrumbs"
+msgstr "Ścieżka nawigacji"
+
+#: template-parts/article/meta.php:10
+msgid "Article details"
+msgstr "Informacje o artykule"
+
+#: template-parts/article/meta.php:14
+msgid "Published"
+msgstr "Opublikowano"
+
+#: template-parts/article/meta.php:19
+msgid "Tags"
+msgstr "Tagi"
+
+#: template-parts/article/source.php:10
+msgid "Original article"
+msgstr "Artykuł źródłowy"
+
 #: template-parts/book-carousel.php:25
 msgid "Pause slideshow"
 msgstr "Wstrzymaj pokaz"
@@ -994,13 +1040,17 @@ msgstr "Wstrzymaj pokaz"
 msgid "Play slideshow"
 msgstr "Wznów pokaz"
 
-#: template-parts/cards/article-card.php:50 template/loop-link.php:30
+#: template-parts/cards/article-card.php:53 template/loop-link.php:30
 msgid "Read more"
 msgstr "Czytaj więcej"
 
 #: template-parts/cards/book-card.php:37
 msgid "More"
 msgstr "Więcej"
+
+#: template-parts/comments/closed.php:9
+msgid "Comments are closed."
+msgstr "Komentarze do tego wpisu są wyłączone."
 
 #: template-parts/comments/comment.php:29
 msgid "Your comment is awaiting moderation."
@@ -1049,9 +1099,13 @@ msgstr ""
 msgid "Nothing here yet"
 msgstr ""
 
-#: template-parts/download-links.php:6
+#: template-parts/download-links.php:10
 msgid "Download links are unavailable."
 msgstr ""
+
+#: template-parts/download-links.php:19
+msgid "download.button"
+msgstr "Pobierz PDF"
 
 #: template-parts/download-links/result.php:19
 msgid "Error!"
@@ -1060,6 +1114,14 @@ msgstr "Błąd!"
 #: template-parts/download-links/result.php:20
 msgid "Download links were not found."
 msgstr "Nie znaleziono linków do pobrania."
+
+#: template-parts/download-status.php:10
+msgid "download.progress"
+msgstr "Oczekiwanie na link do pobrania"
+
+#: template-parts/download-status.php:13
+msgid "download.enable_javascript"
+msgstr "Włącz JavaScript, aby otrzymać link do pobrania."
 
 #: template-parts/footer/modals.php:8
 msgid "- WP Star Premium themes and plugins for free -"
@@ -1147,15 +1209,15 @@ msgstr "Szukaj książek"
 msgid "Book selection filter for you"
 msgstr "Filtr doboru książek dla Ciebie"
 
-#: template/image-gallery.php:63
+#: template/image-gallery.php:39
 msgid "Zoom"
 msgstr "Powiększ"
 
-#: template/image-gallery.php:64
+#: template/image-gallery.php:40
 msgid "Open gallery"
 msgstr "Otwórz galerię"
 
-#: template/image-gallery.php:74
+#: template/image-gallery.php:50
 #, php-format
 msgid "Image %d"
 msgstr "Obraz %d"
@@ -1165,6 +1227,32 @@ msgstr "Obraz %d"
 #: template/partials/language-switcher.php:36
 msgid "Language switcher"
 msgstr "Przełącznik języka"
+
+#~ msgid ""
+#~ "Original article link (if specified or if this article is not authored by "
+#~ "us)"
+#~ msgstr ""
+#~ "Link do oryginalnego artykułu (jeśli podany lub artykuł nie jest nasz)"
+
+#~ msgid "Submitted by"
+#~ msgstr "Dodał"
+
+#, php-format
+#~ msgid ""
+#~ "Articles published on %s are provided with source links. The site "
+#~ "administration is not responsible for your use of these materials."
+#~ msgstr ""
+#~ "Artykuły opublikowane na %s zawierają linki do źródeł. Administracja "
+#~ "strony nie ponosi odpowiedzialności za wykorzystanie tych materiałów."
+
+#~ msgid "Comment"
+#~ msgstr "Komentarz"
+
+#~ msgid "Enter comment"
+#~ msgstr "Wpisz komentarz"
+
+#~ msgid "Submit"
+#~ msgstr "Wyślij"
 
 #~ msgid "React"
 #~ msgstr "React"
@@ -1344,31 +1432,3 @@ msgstr "Przełącznik języka"
 
 #~ msgid "Website"
 #~ msgstr "Strona WWW"
-
-#: template-parts/article/source.php:11
-msgid "Original article"
-msgstr "Artykuł źródłowy"
-
-#: template-parts/comments/closed.php:9
-msgid "Comments are closed."
-msgstr "Komentarze do tego wpisu są wyłączone."
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Breadcrumbs"
-msgstr "Ścieżka nawigacji"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Home"
-msgstr "Strona główna"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Article details"
-msgstr "Informacje o artykule"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Published"
-msgstr "Opublikowano"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Tags"
-msgstr "Tagi"

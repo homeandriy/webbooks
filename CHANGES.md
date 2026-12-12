@@ -1,3 +1,9 @@
+## 2.3.4 / 2026-12-12
+- Downloads: place the primary PDF action above advertising, with readable status text, a high-contrast button and a compact generated cloud-book illustration.
+- Downloads: hide progress after the countdown; show errors and retry only on failure, retry immediately and offer reload for expired sessions.
+- Accessibility and localization: support narrow screens, native hidden states and UK/RU/PL/EN messages; verify the countdown against elapsed time in background tabs.
+- Validation: add six download UI regression tests; pass all 30 UI tests, lint and Docker build.
+
 ## 2.3.3 / 2026-12-07
 - Runtime: require PHP 8.5 in Composer and theme metadata; resolve dependencies against PHP 8.5.0.
 - Dependencies: update the locked packages for PHP 8.5, including Symfony HttpClient 8.2, and remove the PHP 8.3 polyfill.

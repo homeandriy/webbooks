@@ -18,12 +18,11 @@ $category_id      = absint( filter_input( INPUT_GET, 'cat', FILTER_SANITIZE_NUMB
 <?php get_sidebar(); ?>
 <aside class="right-section">
 	<section class="content">
-		<div class="container-fluid mrg-tb white-bg">
+		<div class="container-fluid mrg-tb white-bg download-page">
 			<div class="row">
 				<div class="col-md-12 col-lg-12 col-xl-12 section-title">
 					<h1 class="post-title entry-title text-center">
-						<?php esc_html_e( 'Download', 'webbooks' ); ?> <strong>"<?php echo esc_html( $post_title ); ?>"</strong>.<br>
-						Пожалуйста, ждите, скоро появится ссылка:
+						<?php esc_html_e( 'Download', 'webbooks' ); ?> <strong>"<?php echo esc_html( $post_title ); ?>"</strong>.
 					</h1>
 					<hr>
 				</div>
@@ -32,14 +31,14 @@ $category_id      = absint( filter_input( INPUT_GET, 'cat', FILTER_SANITIZE_NUMB
 						<div class="row">
 							<div class="col-md-12 col-lg-12 col-xl-12">
 								<div class="card wb-panel border-primary">
-									<div class="card-header">
-										<div id="countdown" class="download-countdown" aria-live="polite"></div>
+									<div class="card-header download-panel">
+										<?php get_template_part( 'template-parts/download-status' ); ?>
+										<div id="js-content" class="download-links" aria-busy="false"></div>
 									</div>
 									<div class="card-body">
 										<div class="text-center">
 												<?php echo wp_kses_post( webbooks_partner_banner() ); ?>
 										</div>
-										<div id="js-content"></div>
 									</div>
 								</div>
 							</div>

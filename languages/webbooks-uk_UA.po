@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 01:23+0300\n"
+"POT-Creation-Date: 2026-12-12 22:18+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -107,12 +107,12 @@ msgid "Total comments:"
 msgstr "Всього коментарів:"
 
 #: comments.php:32 src/Theme/Setup.php:205 template-parts/book-carousel.php:24
-#: template/image-gallery.php:61
+#: template/image-gallery.php:37
 msgid "Previous"
 msgstr "Попередній"
 
 #: comments.php:33 src/Theme/Setup.php:206 template-parts/book-carousel.php:26
-#: template/image-gallery.php:66
+#: template/image-gallery.php:42
 msgid "Next"
 msgstr "Наступний"
 
@@ -142,8 +142,8 @@ msgstr "Скасувати відповідь"
 msgid "Submit comment"
 msgstr "Надіслати коментар"
 
-#: download.php:25 inc/ajax/download.php:14 single-post-type.php:108
-#: template-parts/download-links.php:11
+#: download.php:25 inc/ajax/download.php:14
+#: template-parts/download-links.php:19
 #: template-parts/download-links/result.php:38
 msgid "Download"
 msgstr "Завантажити"
@@ -161,23 +161,23 @@ msgstr "Перемкнути навігацію"
 msgid "Search"
 msgstr "Пошук"
 
-#: header.php:63
+#: header.php:58
 msgid "You are logged in as:"
 msgstr "Ви увійшли як:"
 
-#: header.php:71
+#: header.php:66
 msgid "Info"
 msgstr "Інформація"
 
-#: header.php:72
+#: header.php:67
 msgid "Logout"
 msgstr "Вийти"
 
-#: header.php:84 header.php:88 portfolio-good.php:34 sidebar.php:58
+#: header.php:79 header.php:83 portfolio-good.php:34 sidebar.php:58
 msgid "Support the project"
 msgstr "Підтримати проєкт"
 
-#: header.php:91 template-parts/footer/modals.php:2
+#: header.php:86 template-parts/footer/modals.php:2
 msgid "Contact us"
 msgstr "Зв'яжіться з нами"
 
@@ -204,7 +204,7 @@ msgstr "Для кожної платіжної картки вкажіть ко�
 msgid "Theme Settings"
 msgstr "Налаштування теми"
 
-#: inc/ajax/download.php:20
+#: inc/ajax/download.php:18
 #, fuzzy
 msgid "Buy"
 msgstr "Купити"
@@ -212,7 +212,7 @@ msgstr "Купити"
 #: inc/ajax/search.php:7 inc/ajax/search.php:78 inc/ajax/search.php:159
 #: src/Ajax/SearchController.php:48 src/Ajax/SearchController.php:105
 #: src/Ajax/SearchController.php:273 src/Ajax/SearchController.php:368
-#: src/Ajax/SearchController.php:391 src/Support/AuthorSupport.php:507
+#: src/Ajax/SearchController.php:391 src/Support/AuthorSupport.php:512
 msgid "Invalid security token."
 msgstr "Недійсний токен безпеки."
 
@@ -225,7 +225,7 @@ msgstr "Недійсний ID запису."
 #: template-parts/ajax/post-preview-modal.php:14
 #: template-parts/ajax/post-preview-modal.php:21
 #: template-parts/footer/modals.php:15 template-parts/footer/modals.php:24
-#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:87
+#: template-parts/forms/mobile-search-modal.php:6 template/image-gallery.php:63
 #: template/partials/language-switcher-mobile.php:58
 msgid "Close"
 msgstr "Закрити"
@@ -252,38 +252,86 @@ msgstr ""
 msgid "Loading..."
 msgstr "Завантаження результатів…"
 
+#: inc/assets.php:58 template-parts/download-status.php:8
+msgid "download.counting"
+msgstr "Готуємо посилання для завантаження…"
+
+#: inc/assets.php:59
+msgid "download.checking"
+msgstr "Перевіряємо посилання…"
+
+#: inc/assets.php:60
+msgid "download.ready"
+msgstr "Посилання готове."
+
 #: inc/assets.php:61
+msgid "download.failed"
+msgstr "Не вдалося підготувати завантаження."
+
+#: inc/assets.php:62
+msgid "download.seconds"
+msgstr "Посилання з’явиться через %d с."
+
+#: inc/assets.php:63 template-parts/download-status.php:12
+msgid "download.retry"
+msgstr "Повторити"
+
+#: inc/assets.php:64
+msgid "download.reload"
+msgstr "Оновити сторінку"
+
+#: inc/assets.php:65
+msgid "download.expired"
+msgstr "Сесія завершилася. Оновіть сторінку."
+
+#: inc/assets.php:66
+msgid "download.network_error"
+msgstr "Не вдалося з’єднатися із сервером. Спробуйте ще раз."
+
+#: inc/assets.php:67
+msgid "download.unavailable"
+msgstr "Посилання для завантаження поки недоступні."
+
+#: inc/assets.php:68
+msgid "download.invalid"
+msgstr "Некоректне посилання для завантаження."
+
+#: inc/assets.php:69
+msgid "download.home"
+msgstr "На головну"
+
+#: inc/assets.php:75
 msgid "Loading results..."
 msgstr "Завантаження результатів…"
 
-#: inc/assets.php:62
+#: inc/assets.php:76
 #, php-format
 msgid "Found results: %d"
 msgstr "Знайдено результатів: %d"
 
-#: inc/assets.php:63 template-parts/forms/main-search.php:4
+#: inc/assets.php:77 template-parts/forms/main-search.php:4
 #: template-parts/forms/mobile-search-modal.php:21
 #, php-format
 msgid "Type at least %d characters to search."
 msgstr "Введіть щонайменше %d символів для пошуку."
 
-#: inc/assets.php:64
+#: inc/assets.php:78
 msgid "Could not load results. Please try again."
 msgstr "Не вдалося завантажити результати. Спробуйте ще раз."
 
-#: inc/assets.php:65
+#: inc/assets.php:79
 msgid "Your session has expired. Reload the page to search again."
 msgstr "Сеанс завершився. Оновіть сторінку, щоб повторити пошук."
 
-#: inc/assets.php:66 src/Assets/AssetManager.php:57
+#: inc/assets.php:80 src/Assets/AssetManager.php:57
 msgid "Try again"
 msgstr "Спробувати ще раз"
 
-#: inc/assets.php:67
+#: inc/assets.php:81
 msgid "Reload page"
 msgstr "Оновити сторінку"
 
-#: inc/assets.php:299 src/Assets/AssetManager.php:387
+#: inc/assets.php:313 src/Assets/AssetManager.php:387
 msgid ""
 "Webbooks: Vite manifest is missing (dist/.vite/manifest.json). The theme is "
 "running in fallback mode."
@@ -291,23 +339,23 @@ msgstr ""
 "Webbooks: відсутній маніфест Vite (dist/.vite/manifest.json). Тема працює в "
 "резервному режимі."
 
-#: inc/assets.php:428 src/Assets/AssetManager.php:93
+#: inc/assets.php:442 src/Assets/AssetManager.php:93
 msgid "Loading payment details…"
 msgstr "Завантажуємо платіжні реквізити…"
 
-#: inc/assets.php:429 src/Assets/AssetManager.php:94
+#: inc/assets.php:443 src/Assets/AssetManager.php:94
 msgid "Payment details are not available yet."
 msgstr "Платіжні реквізити поки недоступні."
 
-#: inc/assets.php:430 src/Assets/AssetManager.php:95
+#: inc/assets.php:444 src/Assets/AssetManager.php:95
 msgid "Unable to load the details. Please try again."
 msgstr "Не вдалося завантажити дані. Спробуйте ще раз."
 
-#: inc/assets.php:431 src/Assets/AssetManager.php:96
+#: inc/assets.php:445 src/Assets/AssetManager.php:96
 msgid "Copy card number"
 msgstr "Копіювати номер картки"
 
-#: inc/assets.php:432 src/Assets/AssetManager.php:97
+#: inc/assets.php:446 src/Assets/AssetManager.php:97
 msgid "Copied"
 msgstr "Скопійовано"
 
@@ -404,6 +452,10 @@ msgstr "Налаштувати cookie"
 #, fuzzy
 msgid "Our partner"
 msgstr "Наші партнери"
+
+#: inc/post-templates.php:37 template-parts/article/breadcrumbs.php:15
+msgid "Home"
+msgstr "Головна"
 
 #. translators: %s: Term name.
 #: inc/seo.php:84 src/Seo/MetaTags.php:122
@@ -597,62 +649,15 @@ msgstr "Книги"
 msgid "Articles"
 msgstr "Статті"
 
-#: single-post-type.php:38 single.php:46
-msgid "Description"
-msgstr "Опис"
-
-#: single-post-type.php:39 single.php:47
-msgid "Description/Download"
-msgstr "Опис/Завантаження"
-
-#: single-post-type.php:58
+#: single-post-type.php:42
 msgid "Did you like this article or book? Share it with your friends:"
 msgstr "Сподобалась стаття чи книга? Поділіться з друзями:"
 
-#: single-post-type.php:65
+#: single-post-type.php:51
 msgid "Comments"
 msgstr "Коментарі"
 
-#: single-post-type.php:80 single.php:92
-msgid "Category:"
-msgstr "Категорія:"
-
-#: single-post-type.php:90 single.php:109
-msgid "Status:"
-msgstr "Статус:"
-
-#: single-post-type.php:99
-msgid ""
-"Original article link (if specified or if this article is not authored by us)"
-msgstr "Посилання на оригінальну статтю (якщо вказано або стаття не є нашою)"
-
-#: single-post-type.php:112
-msgid "Submitted by"
-msgstr "Додав"
-
-#. translators: %s: Site link.
-#: single-post-type.php:128
-#, php-format
-msgid ""
-"Articles published on %s are provided with source links. The site "
-"administration is not responsible for your use of these materials."
-msgstr ""
-"Статті, опубліковані на %s, містять посилання на джерела. Адміністрація "
-"сайту не несе відповідальності за використання цих матеріалів."
-
-#: single-post-type.php:139
-msgid "Comment"
-msgstr "Коментар"
-
-#: single-post-type.php:140
-msgid "Enter comment"
-msgstr "Введіть коментар"
-
-#: single-post-type.php:142
-msgid "Submit"
-msgstr "Надіслати"
-
-#: single-post-type.php:154 single.php:263
+#: single-post-type.php:69 single.php:263
 msgid "See also:"
 msgstr "Дивіться також:"
 
@@ -668,9 +673,17 @@ msgstr ""
 "використання, придбайте їх у правовласників. Адміністрація сайту не несе "
 "відповідальності за використання цих матеріалів."
 
-#: single.php:14 src/Book/BookMeta.php:25 src/Book/BookMeta.php:29
+#: single.php:14 src/Book/BookMeta.php:43 src/Book/BookMeta.php:47
 msgid "Not specified"
 msgstr "Не вказано"
+
+#: single.php:46
+msgid "Description"
+msgstr "Опис"
+
+#: single.php:47
+msgid "Description/Download"
+msgstr "Опис/Завантаження"
 
 #: single.php:48
 msgid "Discussions"
@@ -694,6 +707,10 @@ msgstr "Автор:"
 msgid "Publication year:"
 msgstr "Рік видання:"
 
+#: single.php:92
+msgid "Category:"
+msgstr "Категорія:"
+
 #: single.php:101 template-parts/ajax/global-search-results.php:37
 #: template-parts/search-results.php:18
 msgid "Publisher:"
@@ -703,6 +720,10 @@ msgstr "Видавництво:"
 #: template-parts/cards/book-card.php:31 template-parts/search-results.php:19
 msgid "Language:"
 msgstr "Мова:"
+
+#: single.php:109
+msgid "Status:"
+msgstr "Статус:"
 
 #: single.php:113 template-parts/cards/book-card.php:33
 msgid "Format:"
@@ -801,11 +822,16 @@ msgstr ""
 msgid "Download link is ready."
 msgstr "Посилання для завантаження готове."
 
-#: src/Book/DownloadLinks.php:10
+#: src/Book/DownloadLinks.php:21 src/Book/DownloadLinks.php:31
 msgid "Cloud storage"
-msgstr ""
+msgstr "Хмарне сховище"
 
-#: src/Book/DownloadLinks.php:28
+#: src/Book/DownloadLinks.php:22
+#, fuzzy
+msgid "downloads.valid_for_hour"
+msgstr "Некоректне посилання для завантаження."
+
+#: src/Book/DownloadLinks.php:62
 msgid "The requested book is unavailable."
 msgstr "Запитувана книга недоступна."
 
@@ -837,7 +863,7 @@ msgstr "Українська"
 msgid "English"
 msgstr "Англійська"
 
-#: src/Domain/Book/Language.php:20 src/Support/AuthorSupport.php:240
+#: src/Domain/Book/Language.php:20 src/Support/AuthorSupport.php:245
 msgid "Other"
 msgstr "Інша"
 
@@ -858,31 +884,31 @@ msgstr ""
 msgid "Authentication is required for this endpoint."
 msgstr ""
 
-#: src/Support/AuthorSupport.php:236
+#: src/Support/AuthorSupport.php:241
 msgid "Master"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:237
+#: src/Support/AuthorSupport.php:242
 msgid "Visa"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:238
+#: src/Support/AuthorSupport.php:243
 msgid "MasterCard"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:239
+#: src/Support/AuthorSupport.php:244
 msgid "Union"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:431
+#: src/Support/AuthorSupport.php:436
 msgid "Telegram contact is unavailable."
 msgstr "Контакт у Telegram недоступний."
 
-#: src/Support/AuthorSupport.php:484
+#: src/Support/AuthorSupport.php:489
 msgid "Monobank jar"
 msgstr ""
 
-#: src/Support/AuthorSupport.php:489
+#: src/Support/AuthorSupport.php:494
 msgid "PrivatBank envelope"
 msgstr ""
 
@@ -907,7 +933,7 @@ msgstr ""
 msgid "Primary navigation"
 msgstr "Основна навігація"
 
-#: src/Theme/Setup.php:171 template-parts/layout/site-footer.php:13
+#: src/Theme/Setup.php:171
 msgid "Footer navigation"
 msgstr "Навігація у підвалі"
 
@@ -982,6 +1008,26 @@ msgstr "Знайдено результатів:"
 msgid "Blog articles"
 msgstr "Статті блогу"
 
+#: template-parts/article/breadcrumbs.php:10
+msgid "Breadcrumbs"
+msgstr "Навігаційний шлях"
+
+#: template-parts/article/meta.php:10
+msgid "Article details"
+msgstr "Відомості про статтю"
+
+#: template-parts/article/meta.php:14
+msgid "Published"
+msgstr "Опубліковано"
+
+#: template-parts/article/meta.php:19
+msgid "Tags"
+msgstr "Теги"
+
+#: template-parts/article/source.php:10
+msgid "Original article"
+msgstr "Оригінал статті"
+
 #: template-parts/book-carousel.php:25
 msgid "Pause slideshow"
 msgstr "Призупинити показ"
@@ -990,13 +1036,17 @@ msgstr "Призупинити показ"
 msgid "Play slideshow"
 msgstr "Продовжити показ"
 
-#: template-parts/cards/article-card.php:50 template/loop-link.php:30
+#: template-parts/cards/article-card.php:53 template/loop-link.php:30
 msgid "Read more"
 msgstr "Читати далі"
 
 #: template-parts/cards/book-card.php:37
 msgid "More"
 msgstr "Детальніше"
+
+#: template-parts/comments/closed.php:9
+msgid "Comments are closed."
+msgstr "Коментарі до цієї публікації вимкнено."
 
 #: template-parts/comments/comment.php:29
 msgid "Your comment is awaiting moderation."
@@ -1043,9 +1093,13 @@ msgstr "Коментарі тимчасово недоступні. Зверні
 msgid "Nothing here yet"
 msgstr ""
 
-#: template-parts/download-links.php:6
+#: template-parts/download-links.php:10
 msgid "Download links are unavailable."
 msgstr ""
+
+#: template-parts/download-links.php:19
+msgid "download.button"
+msgstr "Завантажити PDF"
 
 #: template-parts/download-links/result.php:19
 msgid "Error!"
@@ -1054,6 +1108,14 @@ msgstr "Помилка!"
 #: template-parts/download-links/result.php:20
 msgid "Download links were not found."
 msgstr "Посилання для завантаження не знайдено."
+
+#: template-parts/download-status.php:10
+msgid "download.progress"
+msgstr "Очікування посилання для завантаження"
+
+#: template-parts/download-status.php:13
+msgid "download.enable_javascript"
+msgstr "Увімкніть JavaScript, щоб отримати посилання для завантаження."
 
 #: template-parts/footer/modals.php:8
 msgid "- WP Star Premium themes and plugins for free -"
@@ -1142,15 +1204,15 @@ msgstr "Шукати книги"
 msgid "Book selection filter for you"
 msgstr "Фільтр підбору книг для вас"
 
-#: template/image-gallery.php:63
+#: template/image-gallery.php:39
 msgid "Zoom"
 msgstr "Збільшити"
 
-#: template/image-gallery.php:64
+#: template/image-gallery.php:40
 msgid "Open gallery"
 msgstr "Відкрити галерею"
 
-#: template/image-gallery.php:74
+#: template/image-gallery.php:50
 #, php-format
 msgid "Image %d"
 msgstr "Зображення %d"
@@ -1160,6 +1222,32 @@ msgstr "Зображення %d"
 #: template/partials/language-switcher.php:36
 msgid "Language switcher"
 msgstr "Перемикач мови"
+
+#~ msgid ""
+#~ "Original article link (if specified or if this article is not authored by "
+#~ "us)"
+#~ msgstr ""
+#~ "Посилання на оригінальну статтю (якщо вказано або стаття не є нашою)"
+
+#~ msgid "Submitted by"
+#~ msgstr "Додав"
+
+#, php-format
+#~ msgid ""
+#~ "Articles published on %s are provided with source links. The site "
+#~ "administration is not responsible for your use of these materials."
+#~ msgstr ""
+#~ "Статті, опубліковані на %s, містять посилання на джерела. Адміністрація "
+#~ "сайту не несе відповідальності за використання цих матеріалів."
+
+#~ msgid "Comment"
+#~ msgstr "Коментар"
+
+#~ msgid "Enter comment"
+#~ msgstr "Введіть коментар"
+
+#~ msgid "Submit"
+#~ msgstr "Надіслати"
 
 #~ msgid "React"
 #~ msgstr "React"
@@ -1337,31 +1425,3 @@ msgstr "Перемикач мови"
 
 #~ msgid "Website"
 #~ msgstr "Сайт"
-
-#: template-parts/article/source.php:11
-msgid "Original article"
-msgstr "Оригінал статті"
-
-#: template-parts/comments/closed.php:9
-msgid "Comments are closed."
-msgstr "Коментарі до цієї публікації вимкнено."
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Breadcrumbs"
-msgstr "Навігаційний шлях"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Home"
-msgstr "Головна"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Article details"
-msgstr "Відомості про статтю"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Published"
-msgstr "Опубліковано"
-
-#: template-parts/article/breadcrumbs.php template-parts/article/meta.php
-msgid "Tags"
-msgstr "Теги"
