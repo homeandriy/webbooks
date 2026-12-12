@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: webbooks 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:29+0200\n"
+"POT-Creation-Date: 2026-12-12 22:41+0200\n"
 "PO-Revision-Date: 2026-04-17 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -545,7 +545,7 @@ msgstr "All publications"
 msgid "Recommended books:"
 msgstr "Recommended books:"
 
-#: page.php:66 single.php:224
+#: page.php:66 template-parts/category-book-cards.php:24
 msgid "View"
 msgstr "View"
 
@@ -665,7 +665,7 @@ msgstr "Did you like this article or book? Share it with your friends:"
 msgid "Comments"
 msgstr "Comments"
 
-#: single-post-type.php:69 single.php:263
+#: single-post-type.php:69 single.php:239
 msgid "See also:"
 msgstr "See also:"
 
@@ -753,7 +753,7 @@ msgstr "Submitted by:"
 msgid "Books from this category:"
 msgstr "Books from this category:"
 
-#: single.php:244
+#: single.php:220
 msgid "Our partners"
 msgstr "Our partners"
 

@@ -37,6 +37,10 @@ Counters migrate _views_count lazily into dedicated tables. New counts are read 
 
 == Changelog ==
 
+= 2.3.6 =
+* Align category recommendation cards and buttons, enlarge covers and add book icons with a high-contrast label.
+* Add a 0.8-second top-edge button glint on card hover or keyboard focus, respecting reduced motion.
+
 = 2.3.5 =
 * Restyle recommended books as light cards with teal headings, readable excerpts and responsive cover spacing.
 * Translate the recommendation heading and new-tab hint.

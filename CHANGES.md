@@ -1,3 +1,8 @@
+## 2.3.6 / 2026-12-12
+- Book pages: use a responsive recommendation grid with larger covers, readable excerpts and equal-height cards with aligned primary actions.
+- Actions: add book icons, white labels on teal buttons and a single 0.8-second left-to-right glint along the top edge on card hover or keyboard focus.
+- Accessibility: disable the glint for reduced-motion preferences and preserve visible keyboard focus.
+
 ## 2.3.5 / 2026-12-12
 - Downloads: replace blue recommendation panels with neutral book cards, teal headings, readable dark excerpts and compact cover spacing.
 - Mobile: keep covers beside the text, constrain excerpts to three lines and localize the recommendation heading and new-tab hint.
